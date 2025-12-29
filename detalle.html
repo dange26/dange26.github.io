@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monitor Dell 24" FullHD - Perú Compras</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="css/peru-compras.css" rel="stylesheet" />
+  <style>
+    .breadcrumb{ background:transparent; padding:0 }
+    .action-buttons{ position:sticky; top:20px }
+  </style>
+</head>
+<body>
+  <!-- Header reutilizable -->
+  <div id="header-container">
+    <!-- Se cargará dinámicamente desde components/header.html -->
+  </div>
+
+  <main class="container my-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="resultados.html" class="text-decoration-none">Resultados</a></li>
+        <li class="breadcrumb-item"><a href="resultados.html" class="text-decoration-none">Monitores</a></li>
+        <li class="breadcrumb-item active">Monitor Dell 24" FullHD</li>
+      </ol>
+    </nav>
+
+    <div class="row g-4">
+      <!-- Galería de imágenes -->
+      <div class="col-12 col-lg-6">
+        <div class="product-gallery">
+          <div class="p-4 text-center" style="min-height:400px; background:#f8fafc">
+            <img id="mainImage" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=200&auto=format&fit=crop" 
+                 class="img-fluid rounded" style="max-height:350px" alt="Monitor Dell 24 pulgadas">
+          </div>
+          <div class="p-3 border-top">
+            <div class="row g-2">
+              <div class="col-3">
+                <img class="gallery-thumb img-fluid rounded active" 
+                     src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=200&auto=format&fit=crop" 
+                     onclick="changeImage(this.src)" alt="Vista frontal">
+              </div>
+              <div class="col-3">
+                <img class="gallery-thumb img-fluid rounded" 
+                     src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=200&auto=format&fit=crop" 
+                     onclick="changeImage(this.src)" alt="Vista lateral">
+              </div>
+              <div class="col-3">
+                <img class="gallery-thumb img-fluid rounded" 
+                     src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=200&auto=format&fit=crop" 
+                     onclick="changeImage(this.src)" alt="Conexiones">
+              </div>
+              <div class="col-3">
+                <img class="gallery-thumb img-fluid rounded" 
+                     src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=200&auto=format&fit=crop" 
+                     onclick="changeImage(this.src)" alt="En uso">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Información del producto -->
+      <div class="col-12 col-lg-6">
+        <div class="product-info p-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="badge badge-state">Vigente</span>
+            <span class="badge badge-catalog">Catálogo Monitores</span>
+          </div>
+          
+          <h1 class="h3 fw-bold mb-2">Monitor Dell 24" FullHD (HDMI)</h1>
+          <div class="text-muted mb-3">Código: 1E2422H • Marca: DELL</div>
+          
+          <div class="price-card p-3 mb-4">
+            <div class="d-flex align-items-center justify-content-between">
+              <div>
+                <div class="h5 fw-bold mb-1">Dell Technologies</div>
+                <div class="small text-muted">Proveedor autorizado</div>
+              </div>
+              <div class="text-end">
+                <div class="small text-muted">Disponible</div>
+                <div class="fw-semibold text-success">En stock</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h6 class="fw-semibold mb-2">Características principales:</h6>
+            <ul class="list-unstyled">
+              <li class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Pantalla LED de 24 pulgadas</li>
+              <li class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Resolución Full HD 1920×1080</li>
+              <li class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Puerto HDMI y VGA</li>
+              <li class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Ángulo de visión 170°/160°</li>
+              <li class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Garantía 3 años</li>
+            </ul>
+          </div>
+
+          <div class="action-buttons">
+            <div class="d-grid gap-2">
+              <button class="btn btn-primary btn-lg" onclick="addToCompare('1E2422H')">
+                <i class="fa-solid fa-scale-balanced me-2"></i>Agregar a comparador
+              </button>
+              <button class="btn btn-outline-secondary">
+                <i class="fa-regular fa-heart me-2"></i>Guardar en favoritos
+              </button>
+              <button class="btn btn-outline-primary">
+                <i class="fa-solid fa-share-nodes me-2"></i>Compartir producto
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs de información detallada -->
+    <div class="row mt-4">
+      <div class="col-12">
+        <ul class="nav nav-tabs" id="productTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button" role="tab">
+              <i class="fa-solid fa-list-ul me-2"></i>Especificaciones técnicas
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="details-tab" data-bs-toggle="tab" data-bs-target="#details" type="button" role="tab">
+              <i class="fa-solid fa-info-circle me-2"></i>Detalles del producto
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="warranty-tab" data-bs-toggle="tab" data-bs-target="#warranty" type="button" role="tab">
+              <i class="fa-solid fa-shield-halved me-2"></i>Garantía y soporte
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content" id="productTabsContent">
+          <!-- Especificaciones técnicas -->
+          <div class="tab-pane fade show active" id="specs" role="tabpanel">
+            <div class="specs-table">
+              <table class="table table-hover mb-0">
+                <thead>
+                  <tr>
+                    <th style="width:30%">Característica</th>
+                    <th>Especificación</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Marca</strong></td><td>DELL</td></tr>
+                  <tr><td><strong>Modelo</strong></td><td>1E2422H</td></tr>
+                  <tr><td><strong>Tamaño de pantalla</strong></td><td>24 pulgadas</td></tr>
+                  <tr><td><strong>Resolución</strong></td><td>1920 × 1080 (Full HD)</td></tr>
+                  <tr><td><strong>Tipo de panel</strong></td><td>LED</td></tr>
+                  <tr><td><strong>Brillo</strong></td><td>250 cd/m²</td></tr>
+                  <tr><td><strong>Contraste</strong></td><td>1000:1</td></tr>
+                  <tr><td><strong>Ángulo de visión</strong></td><td>170° horizontal / 160° vertical</td></tr>
+                  <tr><td><strong>Tiempo de respuesta</strong></td><td>5ms</td></tr>
+                  <tr><td><strong>Puertos de conexión</strong></td><td>HDMI, VGA</td></tr>
+                  <tr><td><strong>Consumo energético</strong></td><td>25W (típico), 0.5W (standby)</td></tr>
+                  <tr><td><strong>Dimensiones</strong></td><td>540 × 324 × 50 mm</td></tr>
+                  <tr><td><strong>Peso</strong></td><td>3.2 kg</td></tr>
+                  <tr><td><strong>Garantía</strong></td><td>3 años</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Detalles del producto -->
+          <div class="tab-pane fade" id="details" role="tabpanel">
+            <div class="specs-table p-4">
+              <h5 class="fw-semibold mb-3">Descripción del producto</h5>
+              <p class="mb-3">El monitor Dell 1E2422H es una solución de visualización confiable y eficiente, perfecta para entornos de oficina y uso doméstico. Con su pantalla LED de 24 pulgadas y resolución Full HD, ofrece una experiencia visual clara y nítida.</p>
+              
+              <h6 class="fw-semibold mb-2">Características destacadas:</h6>
+              <ul class="mb-3">
+                <li><strong>Pantalla LED de alta calidad:</strong> Tecnología LED que proporciona colores vibrantes y eficiencia energética.</li>
+                <li><strong>Resolución Full HD:</strong> 1920×1080 píxeles para imágenes nítidas y detalladas.</li>
+                <li><strong>Conectividad versátil:</strong> Puerto HDMI para dispositivos modernos y VGA para compatibilidad con equipos más antiguos.</li>
+                <li><strong>Diseño ergonómico:</strong> Base ajustable que permite inclinación para mayor comodidad.</li>
+                <li><strong>Eficiencia energética:</strong> Certificación Energy Star para bajo consumo de energía.</li>
+              </ul>
+
+              <h6 class="fw-semibold mb-2">Ideal para:</h6>
+              <ul>
+                <li>Oficinas corporativas</li>
+                <li>Estaciones de trabajo</li>
+                <li>Uso doméstico y entretenimiento</li>
+                <li>Presentaciones y videoconferencias</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Garantía y soporte -->
+          <div class="tab-pane fade" id="warranty" role="tabpanel">
+            <div class="specs-table p-4">
+              <h5 class="fw-semibold mb-3">Información de garantía</h5>
+              
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="border rounded p-3">
+                    <h6 class="fw-semibold text-primary mb-2"><i class="fa-solid fa-shield-halved me-2"></i>Garantía del fabricante</h6>
+                    <ul class="mb-0 small">
+                      <li>Duración: 3 años</li>
+                      <li>Cobertura: Piezas y mano de obra</li>
+                      <li>Servicio técnico autorizado</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="border rounded p-3">
+                    <h6 class="fw-semibold text-success mb-2"><i class="fa-solid fa-headset me-2"></i>Soporte técnico</h6>
+                    <ul class="mb-0 small">
+                      <li>Línea directa: 0800-12345</li>
+                      <li>Horario: Lun-Vie 8:00-18:00</li>
+                      <li>Soporte online 24/7</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <h6 class="fw-semibold mb-2">Términos y condiciones:</h6>
+                <p class="small text-muted mb-0">La garantía cubre defectos de fabricación y funcionamiento normal del producto. No cubre daños por mal uso, accidentes o desgaste normal. Para activar la garantía, conservar la factura de compra y el certificado de garantía.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Asistente IA -->
+    <div class="assistant p-4 mt-4">
+      <h6 class="mb-2" style="color:var(--pc-secondary)"><i class="fa-solid fa-sparkles me-2" style="color:var(--pc-primary)"></i>Asistente IA</h6>
+      <div class="small text-muted mb-3">
+        He analizado este monitor Dell 24". Es una excelente opción para oficinas con <b>excelente calidad y confiabilidad</b>. 
+        ¿Te interesa compararlo con otros monitores similares o necesitas ayuda con la configuración?
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-sm btn-outline-secondary">Comparar con HP 24"</button>
+        <button class="btn btn-sm btn-outline-secondary">Ver monitores similares</button>
+        <button class="btn btn-sm btn-primary">Recomendaciones personalizadas</button>
+      </div>
+    </div>
+
+    <!-- Productos relacionados -->
+    <div class="mt-5">
+      <h5 class="fw-semibold mb-3">Productos relacionados</h5>
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="related-card p-3">
+            <div class="text-center mb-2">
+              <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=200&auto=format&fit=crop" 
+                   class="img-fluid rounded" style="max-height:120px" alt="">
+            </div>
+            <div class="fw-semibold small">Monitor HP 24" IPS</div>
+            <div class="text-muted small mb-2">HP • IPS • HDMI</div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-semibold">S/ 760</span>
+              <a href="detalle.html" class="btn btn-sm btn-outline-primary">Ver</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="related-card p-3">
+            <div class="text-center mb-2">
+              <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=200&auto=format&fit=crop" 
+                   class="img-fluid rounded" style="max-height:120px" alt="">
+            </div>
+            <div class="fw-semibold small">Monitor Lenovo 24"</div>
+            <div class="text-muted small mb-2">LENOVO • Full HD • VGA/HDMI</div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-semibold">S/ 720</span>
+              <a href="detalle.html" class="btn btn-sm btn-outline-primary">Ver</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="related-card p-3">
+            <div class="text-center mb-2">
+              <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=200&auto=format&fit=crop" 
+                   class="img-fluid rounded" style="max-height:120px" alt="">
+            </div>
+            <div class="fw-semibold small">Monitor Samsung 24"</div>
+            <div class="text-muted small mb-2">SAMSUNG • LED • HDMI</div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-semibold">S/ 890</span>
+              <a href="detalle.html" class="btn btn-sm btn-outline-primary">Ver</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="related-card p-3">
+            <div class="text-center mb-2">
+              <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=200&auto=format&fit=crop" 
+                   class="img-fluid rounded" style="max-height:120px" alt="">
+            </div>
+            <div class="fw-semibold small">Monitor Dell 27"</div>
+            <div class="text-muted small mb-2">DELL • 27" • Full HD</div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-semibold">S/ 1,120</span>
+              <a href="detalle.html" class="btn btn-sm btn-outline-primary">Ver</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-4 border-top bg-white mt-5">
+    <div class="container small text-muted">© Perú Compras · Detalle de Producto</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/peru-compras.js"></script>
+  <script>
+    // Cargar header dinámicamente
+    document.addEventListener('DOMContentLoaded', function() {
+      // Esperar un poco para asegurar que todos los scripts estén cargados
+      setTimeout(loadHeader, 100);
+    });
+
+    async function loadHeader() {
+      console.log('Iniciando carga del header...');
+      console.log('PeruComprasApp disponible:', typeof PeruComprasApp);
+      console.log('window.peruComprasApp disponible:', !!window.peruComprasApp);
+      
+      if (typeof PeruComprasApp === 'undefined') {
+        console.error('PeruComprasApp no está disponible, reintentando...');
+        setTimeout(loadHeader, 500);
+        return;
+      }
+      
+      const success = await PeruComprasApp.loadComponent('components/header.html', 'header-container');
+      console.log('Header cargado exitosamente:', success);
+      
+      if (success && window.peruComprasApp) {
+        window.peruComprasApp.initializeComponents();
+        console.log('Componentes inicializados');
+      }
+    }
+  </script>
+</body>
+</html>

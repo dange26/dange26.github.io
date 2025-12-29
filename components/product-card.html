@@ -1,0 +1,29 @@
+<!-- ========================================
+     COMPONENTE: TARJETA DE PRODUCTO
+     ======================================== -->
+<div class="col-12 col-md-6 col-xxl-3">
+  <div class="product-card h-100 d-flex flex-column">
+    <div class="p-3" style="background:#fff">
+      <div class="small text-uppercase text-muted mb-1">{{category}}</div>
+      <div class="fw-semibold">{{title}}</div>
+    </div>
+    <div class="p-3 d-flex justify-content-center" style="min-height:160px;background:#fff">
+      <img src="{{image}}" class="img-fluid rounded" style="max-height:140px" alt="{{title}}">
+    </div>
+    <div class="px-3 pb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge badge-state">{{status}}</span>
+        <span class="small text-muted">{{provider}}</span>
+      </div>
+      <div class="small text-muted mb-2">{{specs}}</div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-sm btn-outline-secondary flex-grow-1" href="{{detailUrl}}">
+          <i class="fa-regular fa-file-lines me-1"></i>Detalles
+        </a>
+        <button class="btn btn-sm btn-outline-primary" onclick="addToCompare('{{productId}}')">
+          <i class="fa-solid fa-scale-balanced"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

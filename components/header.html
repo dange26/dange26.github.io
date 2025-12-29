@@ -1,0 +1,185 @@
+<!-- ========================================
+     COMPONENTE: HEADER REUTILIZABLE
+     ======================================== -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="logo.svg" alt="Perú Compras" class="brand-logo me-2">
+      <span class="fw-bold" style="color:var(--pc-primary)">Perú Compras</span>
+    </a>
+    
+    <!-- Buscador centrado y más ancho -->
+    <div class="d-flex align-items-center flex-grow-1 justify-content-center">
+      <div class="position-relative" style="width: 100%; max-width: 800px;">
+        <div class="input-group input-group-lg searchbar rounded-3 overflow-hidden shadow-sm">
+          <span class="input-group-text bg-white border-0 p-0">
+            <button id="catalogDropdown" class="btn btn-link text-decoration-none p-0 d-flex align-items-center justify-content-between w-100" 
+                    style="min-width:200px; padding:0.75rem 1rem !important;" onclick="toggleCatalogMenu()">
+              <span class="d-flex align-items-center">
+                <i class="fa-solid fa-th-large me-2" style="color:var(--pc-primary)"></i>
+                <span id="selectedCatalog">Todos los catálogos</span>
+              </span>
+              <i class="fa-solid fa-chevron-down ms-2 text-muted"></i>
+            </button>
+          </span>
+          <span class="input-group-text bg-white border-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+          <input id="q" type="text" class="form-control border-0" placeholder="Describe tu necesidad (ej. laptops i5 16GB, vigentes)" autocomplete="off" style="font-size: 1rem; padding: 0.75rem 1rem;"/>
+          <button class="btn btn-light border-0" title="Voz"><i class="fa-solid fa-microphone-lines"></i></button>
+          <a href="resultados.html" class="btn" style="background:var(--pc-primary);color:#fff"><i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        
+        <!-- Mega menú de catálogos -->
+        <div id="catalogMenu" class="catalog-mega-menu" style="display:none;">
+          <div class="row g-0">
+            <!-- Columna 1 -->
+            <div class="col-4">
+              <div class="p-3 border-end">
+                <h6 class="fw-bold mb-3 text-primary">Tecnología</h6>
+                <div class="mb-3">
+                  <div class="fw-semibold mb-2">Computadoras</div>
+                  <div class="small text-muted">
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Laptops corporativas')">Laptops corporativas</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('PCs de escritorio')">PCs de escritorio</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Servidores')">Servidores</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Tablets')">Tablets</a></div>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <div class="fw-semibold mb-2">Monitores</div>
+                  <div class="small text-muted">
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Monitores 24\" Full HD')">24" Full HD</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Monitores 27\" 4K')">27" 4K</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Monitores Ultrawide')">Ultrawide</a></div>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <div class="fw-semibold mb-2">Impresoras</div>
+                  <div class="small text-muted">
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Impresoras láser monocromática')">Láser monocromática</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Impresoras láser color')">Láser color</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Impresoras inyección de tinta')">Inyección de tinta</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Columna 2 -->
+            <div class="col-4">
+              <div class="p-3 border-end">
+                <h6 class="fw-bold mb-3 text-primary">Mobiliario</h6>
+                <div class="mb-3">
+                  <div class="fw-semibold mb-2">Oficina</div>
+                  <div class="small text-muted">
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Escritorios de oficina')">Escritorios</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Sillas ergonómicas')">Sillas ergonómicas</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Archivadores')">Archivadores</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Estanterías')">Estanterías</a></div>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <div class="fw-semibold mb-2">Escolar</div>
+                  <div class="small text-muted">
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Mesas escolares')">Mesas escolares</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Sillas escolares')">Sillas escolares</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Pizarras')">Pizarras</a></div>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <div class="fw-semibold mb-2">Médico</div>
+                  <div class="small text-muted">
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Camas médicas')">Camas médicas</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Sillas médicas')">Sillas médicas</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Columna 3 -->
+            <div class="col-4">
+              <div class="p-3">
+                <h6 class="fw-bold mb-3 text-primary">Servicios</h6>
+                <div class="mb-3">
+                  <div class="fw-semibold mb-2">Consultoría</div>
+                  <div class="small text-muted">
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Consultoría IT')">Consultoría IT</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Consultoría legal')">Consultoría legal</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Consultoría contable')">Consultoría contable</a></div>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <div class="fw-semibold mb-2">Mantenimiento</div>
+                  <div class="small text-muted">
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Mantenimiento de equipos')">Mantenimiento de equipos</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Limpieza')">Limpieza</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Seguridad')">Seguridad</a></div>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <div class="fw-semibold mb-2">Otros</div>
+                  <div class="small text-muted">
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Suministros de oficina')">Suministros de oficina</a></div>
+                    <div class="mb-1"><a href="#" class="text-decoration-none" onclick="selectCatalog('Limpieza')">Limpieza</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Footer del mega menú -->
+          <div class="border-top p-3 bg-light">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="small text-muted">
+                <i class="fa-solid fa-info-circle me-1"></i>
+                Explora más de 32 catálogos vigentes
+              </div>
+              <a href="resultados.html" class="btn btn-sm btn-primary">
+                Ver todos los catálogos
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Sugerencias de búsqueda -->
+        <div id="searchSuggestions" class="search-suggestions" style="display:none;">
+          <div class="suggestions-container">
+            <!-- Columna 1: Sugerencias de búsqueda -->
+            <div class="suggestions-column">
+              <h6 class="suggestions-title">Sugerencias para "{{query}}"</h6>
+              <div class="suggestions-list" id="searchSuggestionsList">
+                <!-- Se llenará dinámicamente -->
+              </div>
+            </div>
+            
+            <!-- Columna 2: Marcas relacionadas -->
+            <div class="suggestions-column">
+              <h6 class="suggestions-title">Marcas relacionadas</h6>
+              <div class="suggestions-list" id="brandSuggestionsList">
+                <!-- Se llenará dinámicamente -->
+              </div>
+            </div>
+            
+            <!-- Columna 3: Categorías relacionadas -->
+            <div class="suggestions-column">
+              <h6 class="suggestions-title">Categorías relacionadas</h6>
+              <div class="suggestions-list" id="categorySuggestionsList">
+                <!-- Se llenará dinámicamente -->
+              </div>
+            </div>
+          </div>
+          
+          <!-- Footer con búsqueda completa -->
+          <div class="suggestions-footer">
+            <button class="btn btn-link text-decoration-none" onclick="searchAll()">
+              <i class="fa-solid fa-magnifying-glass me-2"></i>Buscar "{{query}}" en todos los catálogos
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Enlace de ayuda al lado derecho -->
+    <div class="d-flex align-items-center">
+      <a class="text-decoration-none text-dark" href="#"><i class="fa-regular fa-circle-question me-1"></i>Ayuda</a>
+    </div>
+  </div>
+</nav>

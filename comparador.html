@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comparador de Productos - Perú Compras</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="css/peru-compras.css" rel="stylesheet" />
+  <style>
+    .breadcrumb{ background:transparent; padding:0 }
+  </style>
+</head>
+<body>
+  <!-- Header reutilizable -->
+  <div id="header-container">
+    <!-- Se cargará dinámicamente desde components/header.html -->
+  </div>
+
+  <main class="container my-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="resultados.html" class="text-decoration-none">Resultados</a></li>
+        <li class="breadcrumb-item active">Comparador</li>
+      </ol>
+    </nav>
+
+    <!-- Header del comparador -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="h4 fw-bold mb-1">Comparador de Productos</h2>
+        <p class="text-muted mb-0">Compara especificaciones, características y proveedores de hasta 4 productos</p>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-secondary" onclick="exportComparison()">
+          <i class="fa-solid fa-download me-2"></i>Exportar comparación
+        </button>
+        <button class="btn btn-outline-danger" onclick="clearAllComparison()">
+          <i class="fa-solid fa-trash me-2"></i>Limpiar todo
+        </button>
+      </div>
+    </div>
+
+    <!-- Productos en comparación -->
+    <div class="row g-3 mb-4">
+      <!-- Producto 1 -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="product-card p-3 position-relative">
+          <button class="remove-btn" onclick="removeProduct(1)">×</button>
+          <div class="text-center mb-3">
+            <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=200&auto=format&fit=crop" 
+                 class="img-fluid rounded" style="max-height:120px" alt="">
+          </div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="badge badge-state">Vigente</span>
+            <span class="badge badge-catalog">Monitores</span>
+          </div>
+          <h6 class="fw-semibold mb-1">Monitor Dell 24" FullHD</h6>
+          <div class="text-muted small mb-2">DELL • 1E2422H</div>
+          <div class="h6 fw-semibold text-muted mb-2">Dell Technologies</div>
+          <a href="detalle.html" class="btn btn-sm btn-outline-primary w-100">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="product-card p-3 position-relative">
+          <button class="remove-btn" onclick="removeProduct(2)">×</button>
+          <div class="text-center mb-3">
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=200&auto=format&fit=crop" 
+                 class="img-fluid rounded" style="max-height:120px" alt="">
+          </div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="badge badge-state">Vigente</span>
+            <span class="badge badge-catalog">Monitores</span>
+          </div>
+          <h6 class="fw-semibold mb-1">Monitor HP 24" IPS</h6>
+          <div class="text-muted small mb-2">HP • 24m</div>
+          <div class="h6 fw-semibold text-muted mb-2">HP Inc.</div>
+          <a href="detalle.html" class="btn btn-sm btn-outline-primary w-100">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="product-card p-3 position-relative">
+          <button class="remove-btn" onclick="removeProduct(3)">×</button>
+          <div class="text-center mb-3">
+            <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=200&auto=format&fit=crop" 
+                 class="img-fluid rounded" style="max-height:120px" alt="">
+          </div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="badge badge-state">Vigente</span>
+            <span class="badge badge-catalog">Monitores</span>
+          </div>
+          <h6 class="fw-semibold mb-1">Monitor Lenovo 24"</h6>
+          <div class="text-muted small mb-2">LENOVO • L24i-30</div>
+          <div class="h6 fw-semibold text-muted mb-2">Lenovo Group</div>
+          <a href="detalle.html" class="btn btn-sm btn-outline-primary w-100">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Slot vacío -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="empty-slot">
+          <div class="text-center">
+            <i class="fa-solid fa-plus-circle fa-2x mb-2 text-muted"></i>
+            <div class="small">Agregar producto</div>
+            <button class="btn btn-sm btn-outline-primary mt-2">Buscar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de comparación -->
+    <div class="comparison-table">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th class="product-header">Especificación</th>
+              <th class="text-center">Monitor Dell 24"</th>
+              <th class="text-center">Monitor HP 24"</th>
+              <th class="text-center">Monitor Lenovo 24"</th>
+              <th class="text-center">-</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Proveedor</strong></td>
+              <td class="text-center"><span class="provider-highlight">Dell Technologies</span></td>
+              <td class="text-center"><span class="provider-highlight">HP Inc.</span></td>
+              <td class="text-center"><span class="provider-highlight">Lenovo Group</span></td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Marca</strong></td>
+              <td class="text-center">DELL</td>
+              <td class="text-center">HP</td>
+              <td class="text-center">LENOVO</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Modelo</strong></td>
+              <td class="text-center">1E2422H</td>
+              <td class="text-center">24m</td>
+              <td class="text-center">L24i-30</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Tamaño de pantalla</strong></td>
+              <td class="text-center">24"</td>
+              <td class="text-center">24"</td>
+              <td class="text-center">24"</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Resolución</strong></td>
+              <td class="text-center">1920×1080</td>
+              <td class="text-center">1920×1080</td>
+              <td class="text-center">1920×1080</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Tipo de panel</strong></td>
+              <td class="text-center">LED</td>
+              <td class="text-center"><span class="spec-highlight">IPS</span></td>
+              <td class="text-center">LED</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Brillo</strong></td>
+              <td class="text-center">250 cd/m²</td>
+              <td class="text-center">250 cd/m²</td>
+              <td class="text-center">250 cd/m²</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Contraste</strong></td>
+              <td class="text-center">1000:1</td>
+              <td class="text-center">1000:1</td>
+              <td class="text-center">1000:1</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Ángulo de visión</strong></td>
+              <td class="text-center">170°/160°</td>
+              <td class="text-center"><span class="spec-highlight">178°/178°</span></td>
+              <td class="text-center">170°/160°</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Tiempo de respuesta</strong></td>
+              <td class="text-center">5ms</td>
+              <td class="text-center">5ms</td>
+              <td class="text-center">5ms</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Puertos</strong></td>
+              <td class="text-center">HDMI, VGA</td>
+              <td class="text-center">HDMI, VGA</td>
+              <td class="text-center">HDMI, VGA</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Consumo energético</strong></td>
+              <td class="text-center">25W</td>
+              <td class="text-center">25W</td>
+              <td class="text-center">25W</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Peso</strong></td>
+              <td class="text-center">3.2 kg</td>
+              <td class="text-center">3.1 kg</td>
+              <td class="text-center">3.0 kg</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Garantía</strong></td>
+              <td class="text-center">3 años</td>
+              <td class="text-center">3 años</td>
+              <td class="text-center">3 años</td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+            <tr>
+              <td><strong>Estado</strong></td>
+              <td class="text-center"><span class="badge badge-state">Vigente</span></td>
+              <td class="text-center"><span class="badge badge-state">Vigente</span></td>
+              <td class="text-center"><span class="badge badge-state">Vigente</span></td>
+              <td class="text-center text-muted">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Resumen de comparación -->
+    <div class="row mt-4">
+      <div class="col-12 col-lg-8">
+        <div class="assistant p-4">
+          <h6 class="mb-2" style="color:var(--pc-secondary)"><i class="fa-solid fa-sparkles me-2" style="color:var(--pc-primary)"></i>Análisis de Comparación</h6>
+          <div class="small text-muted mb-3">
+            He analizado los 3 monitores que estás comparando. Aquí están mis recomendaciones:
+          </div>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="border rounded p-3">
+                <h6 class="fw-semibold text-success mb-2">🏆 Mejor opción</h6>
+                <div class="fw-semibold">Lenovo L24i-30</div>
+                <div class="small text-muted">Excelente relación calidad-características</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border rounded p-3">
+                <h6 class="fw-semibold text-primary mb-2">🎨 Mejor calidad visual</h6>
+                <div class="fw-semibold">HP 24m</div>
+                <div class="small text-muted">Panel IPS con mejor ángulo de visión</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border rounded p-3">
+                <h6 class="fw-semibold text-warning mb-2">⚖️ Mejor balance</h6>
+                <div class="fw-semibold">Dell 1E2422H</div>
+                <div class="small text-muted">Buena calidad y confiabilidad</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-4">
+        <div class="assistant p-4">
+          <h6 class="fw-semibold mb-3">Acciones rápidas</h6>
+          <div class="d-grid gap-2">
+            <button class="btn btn-primary">
+              <i class="fa-solid fa-download me-2"></i>Exportar comparación
+            </button>
+            <button class="btn btn-outline-primary">
+              <i class="fa-solid fa-share-nodes me-2"></i>Compartir comparación
+            </button>
+            <button class="btn btn-outline-secondary">
+              <i class="fa-solid fa-plus me-2"></i>Agregar más productos
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Productos sugeridos -->
+    <div class="mt-5">
+      <h5 class="fw-semibold mb-3">Productos similares que podrían interesarte</h5>
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="product-card p-3">
+            <div class="text-center mb-2">
+              <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=200&auto=format&fit=crop" 
+                   class="img-fluid rounded" style="max-height:120px" alt="">
+            </div>
+            <div class="fw-semibold small">Monitor Samsung 24"</div>
+            <div class="text-muted small mb-2">SAMSUNG • LED • HDMI</div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-semibold">Samsung Electronics</span>
+              <button class="btn btn-sm btn-outline-primary" onclick="addToComparison('SAM24LED', 'Monitor Samsung 24\"')">Agregar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="product-card p-3">
+            <div class="text-center mb-2">
+              <img src="https://images.unsplash.com/photo-1587206668286-97e4f38f8f83?q=80&w=200&auto=format&fit=crop" 
+                   class="img-fluid rounded" style="max-height:120px" alt="">
+            </div>
+            <div class="fw-semibold small">Monitor Dell 27"</div>
+            <div class="text-muted small mb-2">DELL • 27" • Full HD</div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-semibold">Dell Technologies</span>
+              <button class="btn btn-sm btn-outline-primary" onclick="addToComparison('DELL27FHD', 'Monitor Dell 27\"')">Agregar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="product-card p-3">
+            <div class="text-center mb-2">
+              <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=200&auto=format&fit=crop" 
+                   class="img-fluid rounded" style="max-height:120px" alt="">
+            </div>
+            <div class="fw-semibold small">Monitor HP 27" IPS</div>
+            <div class="text-muted small mb-2">HP • 27" • IPS</div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-semibold">HP Inc.</span>
+              <button class="btn btn-sm btn-outline-primary" onclick="addToComparison('HP27IPS', 'Monitor HP 27\" IPS')">Agregar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="product-card p-3">
+            <div class="text-center mb-2">
+              <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=200&auto=format&fit=crop" 
+                   class="img-fluid rounded" style="max-height:120px" alt="">
+            </div>
+            <div class="fw-semibold small">Monitor Lenovo 27"</div>
+            <div class="text-muted small mb-2">LENOVO • 27" • Full HD</div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-semibold">Lenovo Group</span>
+              <button class="btn btn-sm btn-outline-primary" onclick="addToComparison('LEN27FHD', 'Monitor Lenovo 27\"')">Agregar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-4 border-top bg-white mt-5">
+    <div class="container small text-muted">© Perú Compras · Comparador de Productos</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/peru-compras.js"></script>
+  <script>
+    // Cargar header dinámicamente
+    document.addEventListener('DOMContentLoaded', function() {
+      loadHeader();
+    });
+
+    async function loadHeader() {
+      const success = await PeruComprasApp.loadComponent('components/header.html', 'header-container');
+      if (success && window.peruComprasApp) {
+        window.peruComprasApp.initializeComponents();
+      }
+    }
+
+    function removeProduct(productId) {
+      if (confirm('¿Estás seguro de que quieres eliminar este producto de la comparación?')) {
+        // Usar el componente de comparador
+        if (window.peruComprasApp && window.peruComprasApp.comparator) {
+          window.peruComprasApp.comparator.removeProduct(productId);
+          updateComparisonTable();
+        }
+      }
+    }
+
+    function addToComparison(productId, productName) {
+      if (window.peruComprasApp && window.peruComprasApp.comparator) {
+        window.peruComprasApp.comparator.addProduct(productId, productName);
+        updateComparisonTable();
+        Notification.show(`Producto ${productName} agregado al comparador`, 'success');
+      }
+    }
+
+    function updateComparisonTable() {
+      // Esta función actualizaría la tabla de comparación dinámicamente
+      // Por ahora mantenemos la estructura estática
+      console.log('Actualizando tabla de comparación...');
+    }
+
+    function exportComparison() {
+      // Función para exportar la comparación
+      Notification.show('Funcionalidad de exportación en desarrollo', 'info');
+    }
+
+    function clearAllComparison() {
+      if (confirm('¿Estás seguro de que quieres limpiar toda la comparación?')) {
+        if (window.peruComprasApp && window.peruComprasApp.comparator) {
+          window.peruComprasApp.comparator.clearAll();
+          updateComparisonTable();
+          Notification.show('Comparación limpiada', 'success');
+        }
+      }
+    }
+  </script>
+</body>
+</html>

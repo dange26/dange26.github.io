@@ -1,0 +1,37 @@
+<!-- ========================================
+     COMPONENTE: SUGERENCIAS DE BÚSQUEDA
+     ======================================== -->
+<div id="searchSuggestions" class="search-suggestions" style="display:none;">
+  <div class="suggestions-container">
+    <!-- Columna 1: Sugerencias de búsqueda -->
+    <div class="suggestions-column">
+      <h6 class="suggestions-title">Sugerencias para "{{query}}"</h6>
+      <div class="suggestions-list" id="searchSuggestionsList">
+        <!-- Se llenará dinámicamente -->
+      </div>
+    </div>
+    
+    <!-- Columna 2: Marcas relacionadas -->
+    <div class="suggestions-column">
+      <h6 class="suggestions-title">Marcas relacionadas</h6>
+      <div class="suggestions-list" id="brandSuggestionsList">
+        <!-- Se llenará dinámicamente -->
+      </div>
+    </div>
+    
+    <!-- Columna 3: Categorías relacionadas -->
+    <div class="suggestions-column">
+      <h6 class="suggestions-title">Categorías relacionadas</h6>
+      <div class="suggestions-list" id="categorySuggestionsList">
+        <!-- Se llenará dinámicamente -->
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer con búsqueda completa -->
+  <div class="suggestions-footer">
+    <button class="btn btn-link text-decoration-none" onclick="searchAll()">
+      <i class="fa-solid fa-magnifying-glass me-2"></i>Buscar "{{query}}" en todos los catálogos
+    </button>
+  </div>
+</div>
